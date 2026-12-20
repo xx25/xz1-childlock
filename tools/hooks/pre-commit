@@ -1,0 +1,10 @@
+#!/bin/sh
+# Leak check on what is about to be committed. Enable with: git config core.hooksPath tools/hooks
+# Set XZ1_PROFILE (your private profile.json) and XZ1_STOCK (the official firmware file) for the full check.
+set -e
+root=$(git rev-parse --show-toplevel)
+set -- --staged
+[ -n "$XZ1_PROFILE" ] && set -- "$@" --profile "$XZ1_PROFILE"
+[ -n "$XZ1_STOCK" ] && set -- "$@" --stock "$XZ1_STOCK"
+[ -n "$XZ1_PROFILE" ] && [ -n "$XZ1_STOCK" ] || echo "leakcheck: XZ1_PROFILE / XZ1_STOCK not set, running the basic check only" >&2
+python3 -I "$root/tools/leakcheck.py" "$@" "$root"

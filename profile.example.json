@@ -1,0 +1,46 @@
+{
+  "_comment": "Template. Copy to a PRIVATE location, fill in the values from your own firmware (docs/how-it-works.md), never commit it. Numbers may be written as \"0x...\" strings or integers.",
+  "firmware": {
+    "model": "XZ-1",
+    "file": "OLY_E_071_1502_0000_0000.BIN",
+    "sha256": "7fff51c3f192de48c9ff7790037e2af2638cd836a4ca9a09f164dad95d7c4278",
+    "sd_name": "E0719999.BIN",
+    "block0_base": "run-time address of block 0, offset 0 (tools/find_base.py)"
+  },
+  "ram": {
+    "dial_override": "u16 mode-dial override (must be 4-byte aligned)",
+    "seq_counter": "a free u8 next to the override (must be dial_override + 2)"
+  },
+  "functions": {
+    "notify": "function that posts an input event (d0 = event, d1 = value) to the app's queue"
+  },
+  "patch": {
+    "boot":   {"addr": "start-up step that clears the dial override", "size": "bytes that may be replaced", "expect": "the original bytes, hex"},
+    "filter": {"addr": "input filter function (is this input enabled?)", "size": "bytes that may be replaced", "expect_sha256": "sha256 of the original bytes"},
+    "loop":   {"addr": "the main-loop instruction that masks the event before the filter call", "size": "its length", "expect": "the original bytes, hex"}
+  },
+  "values": {
+    "locked_mode": "mode-dial value of iAUTO",
+    "dial_event": "input event id of the mode dial",
+    "class_push": "event class of a key push",
+    "class_release": "event class of a key release (class_push + 1)",
+    "class_jog": "event class of the rear dial / control ring (class_push + 3)"
+  },
+  "keys": {
+    "ok": "", "menu": "", "zoom_up": "", "zoom_down": "", "power": "",
+    "shutter_half": "", "shutter_full": "", "movie": "", "flash": ""
+  },
+  "test": {
+    "_comment": "only for childlock/test_childlock.py",
+    "stack": "any free RAM address for the emulated stack",
+    "boot_call": ["call to the start-up step", "next instruction"],
+    "event_call": ["main-loop call to the filter", "next instruction"],
+    "query_call": ["state-query call to the filter", "next instruction"],
+    "stock_services": ["functions the STOCK filter calls (stubbed in the negative control)"],
+    "blocked_keys": {"info": "", "left": "", "...": "other keys that must be blocked while locked"},
+    "blocked_events": {"jog": "", "ring": ""},
+    "never_filtered_events": {"mode_dial": "", "card_cover": "", "power_down_request": "", "...": ""},
+    "state_queries": ["state codes the firmware queries through the filter"],
+    "expect_patched_sha256": "optional: sha256 of a known-good build"
+  }
+}

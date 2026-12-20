@@ -1,0 +1,5 @@
+#!/bin/sh
+# Leak check on the commit message (profile values only).
+root=$(git rev-parse --show-toplevel)
+[ -n "$XZ1_PROFILE" ] || exit 0
+python3 -I "$root/tools/leakcheck.py" "$root" --staged --profile "$XZ1_PROFILE" --file "$1"

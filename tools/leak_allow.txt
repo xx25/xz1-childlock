@@ -1,0 +1,6 @@
+# 0x-literals of 5+ hex digits allowed in this repository, each with a reason. Never add a firmware address.
+0x60000000  # find_base.py default search range (generic MN10300 camera RAM/ROM window), not a firmware address
+0x80000000  # find_base.py default search range upper bound
+0xffffffff  # 32-bit mask
+0x10000     # leakcheck.py: "looks like an address" threshold (64 KiB)
+d:256       # decimal 256: number of byte values, and "SHA-256"
